@@ -1,0 +1,17 @@
+[package]
+name = "live_optimizer_core"
+version = "2.1.0"
+edition = "2021"
+publish = false
+license-file = "LICENSE"
+
+[lib]
+path = "core/lib.rs"
+crate-type = ["staticlib"]
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = "symbols"
